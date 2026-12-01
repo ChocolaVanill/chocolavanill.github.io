@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flux-3-image-klein - FLUX 3 Image Klein Reference Inference Code</title>
+<meta name="description" content="flux-3-image-klein is a friendly Windows guide to the FLUX 3 Image Klein reference inference code. Visit the release page to download the application and start generating images from text prompts.">
+<meta name="keywords" content="flux-3-image-klein, FLUX 3 Image Klein, image generation, text to image, reference inference code, Windows image tool, AI image generator, download flux">
+<meta name="robots" content="index, follow">
+<meta name="author" content="flux-3-image-klein">
+<link rel="canonical" href="https://github.com/ChocolaVanill/flux-3-image-klein">
+<meta property="og:type" content="website">
+<meta property="og:title" content="flux-3-image-klein - FLUX 3 Image Klein Reference Inference Code">
+<meta property="og:description" content="Turn simple text prompts into finished images on Windows. Visit the release page to download flux-3-image-klein and run it in minutes.">
+<meta property="og:url" content="https://github.com/ChocolaVanill/flux-3-image-klein">
+<meta property="og:site_name" content="flux-3-image-klein">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="flux-3-image-klein - FLUX 3 Image Klein Reference Inference Code">
+<meta name="twitter:description" content="Turn simple text prompts into finished images on Windows. Visit the release page to download flux-3-image-klein and run it in minutes.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "flux-3-image-klein",
+  "description": "FLUX 3 Image Klein: reference inference code for generating images from text prompts on Windows.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows",
+  "url": "https://github.com/ChocolaVanill/flux-3-image-klein",
+  "downloadUrl": "https://github.com/ChocolaVanill/flux-3-image-klein/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f4f7fb;
+    color: #1f2933;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 28px 18px 60px 18px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(23, 43, 77, 0.08);
+    padding: 40px 38px;
+    margin-bottom: 26px;
+    border: 1px solid #e6eaf1;
+  }
+  h1 {
+    font-size: 2.05rem;
+    line-height: 1.25;
+    margin: 0 0 18px 0;
+    color: #10233d;
+    letter-spacing: -0.4px;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin: 40px 0 14px 0;
+    color: #14294a;
+    letter-spacing: -0.2px;
+    font-weight: 700;
+  }
+  h2:first-of-type { margin-top: 8px; }
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px 0;
+    color: #1c3454;
+    font-weight: 700;
+  }
+  p { margin: 0 0 16px 0; }
+  ul, ol { margin: 0 0 18px 0; padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  strong { color: #10233d; }
+  a { color: #b5310f; }
+  .badge-wrap {
+    text-align: center;
+    margin: 10px 0 26px 0;
+  }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff6a3d 0%, #e01e5a 55%, #8b2fd6 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.12rem;
+    padding: 18px 40px;
+    border-radius: 999px;
+    box-shadow: 0 10px 22px rgba(197, 41, 92, 0.32);
+    letter-spacing: 0.2px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .badge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px rgba(197, 41, 92, 0.4);
+  }
+  .button {
+    display: inline-block;
+    background: #1f4fd8;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.02rem;
+    padding: 14px 30px;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(31, 79, 216, 0.28);
+    margin: 6px 0 10px 0;
+  }
+  .button:hover { background: #173eb0; }
+  .lead {
+    font-size: 1.08rem;
+    color: #3b4a5c;
+    margin-bottom: 6px;
+  }
+  .divider {
+    height: 1px;
+    background: #e6eaf1;
+    border: 0;
+    margin: 34px 0;
+  }
+  .tip {
+    background: #eef4ff;
+    border-left: 5px solid #1f4fd8;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    color: #22344b;
+  }
+  .faq-q {
+    font-weight: 700;
+    color: #10233d;
+    margin-bottom: 4px;
+  }
+  .steps li { margin-bottom: 14px; }
+  footer {
+    text-align: center;
+    color: #6b7a8d;
+    font-size: 0.9rem;
+    padding: 10px 0 0 0;
+  }
+  @media (max-width: 600px) {
+    .card { padding: 26px 20px; border-radius: 12px; }
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 1.2rem; }
+    body { font-size: 16px; }
+    .badge { font-size: 1rem; padding: 15px 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="card">
+
+    <h1>⚡ flux-3-image-klein - Turn Simple Text Into Stunning Images</h1>
+
+    <div class="badge-wrap">
+      <a class="badge" href="https://github.com/ChocolaVanill/flux-3-image-klein/releases">⬇ Download flux-3-image-klein</a>
+    </div>
+
+    <p class="lead">
+      flux-3-image-klein is a straightforward reference application for image generation.
+      You type a description of the picture you want, and the software produces the image for you.
+      The reference inference code is packaged so that ordinary Windows users can run it without writing a single line of code.
+    </p>
+
+    <p>
+      This page walks you through the whole process from start to finish: where to get the software,
+      how to open it on Windows, how to type your very first prompt, and what to do if something
+      does not look right. Everything is written in plain language, so you can follow along even
+      if you have never installed a creative tool before.
+    </p>
+
+    <h2>📦 What You Get With flux-3-image-klein</h2>
+
+    <p>
+      The package is built around the FLUX 3 Image Klein model family. Instead of a complicated
+      developer setup, you receive a reference application that puts the important controls on
+      screen in a simple window. The core of the tool is a text box: you describe an image, the
+      application reads that description, and it renders a picture that matches what you asked for.
+    </p>
+
+    <p>
+      The reference inference code included in this repository shows how prompts are prepared,
+      how images are generated, and how results are saved to your computer. You do not need to
+      understand that code to use the application, but it is there if you are curious about how
+      the pieces fit together.
+    </p>
+
+    <h2>📥 Download and Setup</h2>
+
+    <p>
+      This project publishes its builds on a release page rather than a single direct file.
+      Visit this link to download the application.
+    </p>
+
+    <p>
+      <a class="button" href="https://github.com/ChocolaVanill/flux-3-image-klein/releases">Open the release page</a>
+    </p>
+
+    <p>
+      The release page lists the published builds in date order, with the newest at the top.
+      Follow these steps to get up and running:
+    </p>
+
+    <ol class="steps">
+      <li>Open the release page using the button above.</li>
+      <li>Look at the newest entry at the top of the list. That is the most recent version.</li>
+      <li>Read the short summary attached to that entry. It tells you what changed in that build.</li>
+      <li>Choose the download that matches a normal 64-bit Windows computer. If several files are listed, the one with the largest size is usually the complete package.</li>
+      <li>Save the file to a folder you can easily find again, such as your Downloads folder or your Desktop.</li>
+      <li>Wait for the download to finish completely before opening anything. A full-size package can take several minutes on a slower connection.</li>
+    </ol>
+
+    <div class="tip">
+      Keep the downloaded file in its own folder. The application creates working files next to itself,
+      and a dedicated folder keeps your Desktop and Downloads tidy.
+    </div>
+
+    <h3>Opening the application for the first time</h3>
+
+    <p>
+      Once the download has finished, open the folder where you saved it. If you downloaded a
+      compressed package, right-click it and choose the extract option from the menu, then open the
+      folder that appears. Inside, look for the application file and double-click it.
+    </p>
+
+    <p>
+      Windows may show a blue or yellow prompt the first time you open a file downloaded from the
+      internet. If it does, confirm that you want to continue. This is Windows being careful about
+      new files, not an error in the software.
+    </p>
+
+    <p>
+      On the very first launch the application prepares its working files. This can take a minute
+      or two. You will see a window appear and the interface will fill in. From that point on, the
+      application opens much faster.
+    </p>
+
+    <h2>🚀 Getting Started</h2>
+
+    <p>
+      When the main window opens, you will see a text box, a button to start generating, and a
+      preview area where results appear. The layout is intentionally plain so that nothing gets in
+      your way while you learn.
+    </p>
+
+    <h3>Your first image in four steps</h3>
+
+    <ol class="steps">
+      <li><strong>Type a description.</strong> Click into the text box and describe the image you want in ordinary words.</li>
+      <li><strong>Keep it specific.</strong> Mention the subject, the setting, the lighting, and the mood. "A red fox sitting in fresh snow at sunrise, soft golden light" works better than "a fox".</li>
+      <li><strong>Press generate.</strong> Click the generate button and wait while the application works. Progress is shown in the window.</li>
+      <li><strong>Save what you like.</strong> Use the save option to store the finished image in a folder of your choice.</li>
+    </ol>
+
+    <div class="tip">
+      Start with short prompts of ten to twenty words. Once you see how the tool responds, add more
+      detail and try again. Small changes to wording often produce very different results.
+    </div>
+
+    <h2>✨ What You Can Do With It</h2>
+
+    <p>
+      The reference application focuses on doing one thing well: converting written descriptions
+      into images. Around that core, the interface offers a handful of practical conveniences.
+    </p>
+
+    <ul>
+      <li><strong>Text-to-image generation.</strong> Describe a scene, an object, a character, or a concept, and receive a rendered picture.</li>
+      <li><strong>Prompt refinement.</strong> Adjust your wording and regenerate immediately to compare results side by side.</li>
+      <li><strong>Style direction.</strong> Ask for photographic looks, painted looks, sketched looks, or illustration styles directly in your description.</li>
+      <li><strong>Local processing.</strong> The work happens on your own computer rather than on a remote service.</li>
+      <li><strong>Simple saving.</strong> Results are written to ordinary image files you can open in any viewer.</li>
+      <li><strong>Reference code.</strong> The included inference code is readable and organised, making it easy to follow how each stage works.</li>
+    </ul>
+
+    <h2>🖥️ What Your Computer Needs</h2>
+
+    <p>
+      Image generation is demanding work. The list below describes a comfortable setup for the
+      application. A computer that meets the recommended figures will feel smooth, while a machine
+      at the minimum level will still run but may take noticeably longer for each image.
+    </p>
+
+    <ul>
+      <li><strong>Operating system:</strong> Windows 10 or Windows 11, 64-bit.</li>
+      <li><strong>Memory:</strong> 16 GB of system memory at minimum; 32 GB or more recommended.</li>
+      <li><strong>Graphics:</strong> A dedicated graphics card is strongly advised. 8 GB of graphics memory is the practical floor; 12 GB or more gives comfortable results.</li>
+      <li><strong>Storage:</strong> Around 20 GB of free disk space for the application, its working files, and the model data it uses.</li>
+      <li><strong>Processor:</strong> A modern multi-core processor from the last several years.</li>
+      <li><strong>Display:</strong> A screen resolution of 1920 by 1080 or higher so the preview area has room to breathe.</li>
+    </ul>
+
+    <p>
+      If your computer falls short of the graphics recommendation, generation will still work but
+      each image will take considerably longer. Close other heavy programs before you start so that
+      the application has the machine to itself.
+    </p>
+
+    <h2>📝 Writing Prompts That Work</h2>
+
+    <p>
+      The quality of your result depends heavily on the quality of your description. A few habits
+      make an immediate difference.
+    </p>
+
+    <h3>Be concrete</h3>
+
+    <p>
+      Replace vague words with specific ones. Instead of "a nice house", try "a two-storey cottage
+      with a slate roof, ivy on the left wall, and a gravel path leading to a blue front door".
+      Concrete detail gives the application something to build from.
+    </p>
+
+    <h3>Describe the light</h3>
+
+    <p>
+      Lighting changes an image more than almost anything else. Words like "overcast afternoon",
+      "warm lamp light from the left", "hard noon sun", or "blue hour after sunset" steer the result
+      quickly and reliably.
+    </p>
+
+    <h3>Mention the camera or medium</h3>
+
+    <p>
+      If you want a photograph, say so and add a lens or framing hint. If you want a drawing, name
+      the drawing style. Naming the medium removes ambiguity and keeps the output consistent with
+      what you pictured.
+    </p>
+
+    <h3>Change one thing at a time</h3>
+
+    <p>
+      When a result is close but not right, adjust a single element of your prompt and generate
+      again. Changing everything at once makes it hard to learn what actually helped.
+    </p>
+
+    <h2>🧰 Troubleshooting</h2>
+
+    <h3>The window closes immediately after opening</h3>
+
+    <p>
+      This usually means the application cannot find a file it expects. Check that you extracted
+      the whole package and that you are opening the application from inside its own folder rather
+      than from a preview window.
+    </p>
+
+    <h3>Generation never finishes</h3>
+
+    <p>
+      Close other demanding programs, then try a shorter prompt. If your computer is near the minimum
+      requirements, expect a slow but steady run rather than an instant result.
+    </p>
+
+    <h3>The result does not match my description</h3>
+
+    <p>
+      Rework the prompt rather than the settings. Put the most important subject first, then the
+      setting, then the lighting and style. Long, tangled sentences confuse the description more
+      than they help it.
+    </p>
+
+    <h3>Windows blocks the file</h3>
+
+    <p>
+      Confirm that you downloaded the file from the release page linked on this page, then allow it
+      to run. Files that arrive from the internet are treated cautiously until you approve them.
+    </p>
+
+    <h3>The download stops partway through</h3>
+
+    <p>
+      Large downloads sometimes drop on unstable connections. Delete the partial file and start the
+      download again from the release page, ideally while other downloads are not running.
+    </p>
+
+    <h2>❓ Frequently Asked Questions</h2>
+
+    <p class="faq-q">Do I need to know how to program?</p>
+    <p>
+      No. The application is designed to be opened and used directly. The reference inference code
+      is included for transparency, not because you are expected to edit it.
+    </p>
+
+    <p class="faq-q">Where do I get the software?</p>
+    <p>
+      Visit this link to download the application: the release page for flux-3-image-klein.
+    </p>
+
+    <p class="faq-q">Does it work without an internet connection?</p>
+    <p>
+      The download itself needs a connection, and the first launch may need one to prepare files.
+      After that, generation is carried out on your own machine.
+    </p>
+
+    <p class="faq-q">Can I use the images I generate?</p>
+    <p>
+      You are responsible for how you use the output. Check the licence terms published alongside
+      the release you downloaded before using images in commercial work.
+    </p>
+
+    <p class="faq-q">How do I know I have the newest version?</p>
+    <p>
+      The release page lists builds newest first. The entry at the top is the most recent published
+      version.
+    </p>
+
+    <p class="faq-q">What if my graphics card is older?</p>
+    <p>
+      The application will still run, but each image takes longer. Shortening your prompts and
+      closing other programs helps conserve resources.
+    </p>
+
+    <h2>🔒 Privacy</h2>
+
+    <p>
+      Prompts and generated images stay on your computer. The application processes requests
+      locally, so your descriptions are not sent to an external service for rendering. Your saved
+      images live in whichever folder you choose, and you can delete them at any time.
+    </p>
+
+    <h2>💬 Getting Help</h2>
+
+    <p>
+      If you run into a problem that the troubleshooting section does not cover, open the
+      repository page and use the issues area. Describe what you did, what you expected to happen,
+      and what happened instead. Mention your Windows version, your graphics card, and the release
+      you downloaded. Clear details make a fast answer much more likely.
+    </p>
+
+    <p>
+      Because this repository holds the reference inference code as well as the release builds,
+      reports about the underlying code and reports about the desktop application are both welcome
+      in the same place.
+    </p>
+
+    <h2>⚖️ Licence</h2>
+
+    <p>
+      The terms that apply to this project are published with the repository and with each release.
+      Read them before you redistribute the software or use generated images in a commercial
+      context.
+    </p>
+
+    <hr class="divider">
+
+    <p class="lead">
+      Ready to begin? Visit this link to download the application, then open it and type your first
+      description.
+    </p>
+
+    <p>
+      <a class="button" href="https://github.com/ChocolaVanill/flux-3-image-klein/releases">Go to the download page</a>
+    </p>
+
+  </div>
+
+  <footer>
+    flux-3-image-klein — reference inference code for FLUX 3 Image Klein
+  </footer>
+
+</div>
+</body>
+</html>
